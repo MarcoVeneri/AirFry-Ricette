@@ -143,7 +143,12 @@ async function loadArchive(){
 function init(){
  attachEvents();renderDiscover();renderFav();renderShopping();renderArchive();navigate("discover");loadArchive();
  if(location.hash.startsWith("#ricetta=")){const id=decodeURIComponent(location.hash.slice(9));if(fresh.some(x=>x.id===id))openDetail(id)}
- if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+ if("serviceWorker" in navigator){
+ let reloading=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloading){reloading=true;location.reload()}});
+ window.addEventListener("load",async()=>{try{const r=await navigator.serviceWorker.register("./sw.js?v=13",{updateViaCache:"none"});await r.update()}catch(e){}});
+ document.addEventListener("visibilitychange",async()=>{if(!document.hidden){try{const r=await navigator.serviceWorker.getRegistration(location.href);if(r)await r.update()}catch(e){}}});
+}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
