@@ -3,7 +3,7 @@
   "short_name": "AirFry",
   "description": "Ricette creative in friggitrice ad aria, pronte in 30 minuti.",
   "lang": "it",
-  "start_url": "./trace-ui-v3.html",
+  "start_url": "./trace-ui-v4.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#e6edf5",

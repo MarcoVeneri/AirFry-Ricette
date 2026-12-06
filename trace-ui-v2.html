@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="AirFry">
 <meta name="description" content="Ricette belle, creative e velocissime per la friggitrice ad aria. Pochi ingredienti, meno di 30 minuti, tanta fantasia.">
-<link rel="manifest" href="manifest.webmanifest?v=13">
+<link rel="manifest" href="manifest.webmanifest?v=14">
 <link rel="apple-touch-icon" href="icon-180.png?v=10">
 <link rel="icon" href="icon-192.png?v=10">
 <link rel="stylesheet" href="studio.css?v=10">
@@ -35,7 +35,7 @@ html,body{background:var(--bg);color:var(--ink)}body{min-height:100dvh;font-fami
 @media(max-width:355px){.app-shell{padding-left:10px;padding-right:10px}.topbar{margin-inline:-10px;padding-inline:10px}.hero h1{font-size:28px}.brand small{font-size:7px}.card-title{font-size:15px}.card-meta span{font-size:9px}.section-head h2{font-size:18px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Trace UI 2.0 v2: compact recipe board, distinct from the original studio. */
-.brand small:after{content:" · TRACE UI 2.0 / V3"}
+.brand small:after{content:" · TRACE UI 2.0 / V4"}
 .hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height:200px;border-radius:13px}
 .hero-text{padding:21px}
 .hero h1{font-size:clamp(25px,3.8vw,40px)}
@@ -66,8 +66,10 @@ html,body{background:var(--bg);color:var(--ink)}body{min-height:100dvh;font-fami
 }
 @media(max-width:355px){.hero{grid-template-columns:minmax(0,1fr) 88px}.hero h1{font-size:21px}.card-open{grid-template-columns:85px minmax(0,1fr)}.card-content{padding-left:9px;padding-right:37px}.card-title{font-size:15px}}
 
+
+#view-discover > .search-row:first-child{margin-top:0}
 </style>
-<meta name="trace-ui-build" content="3">
+<meta name="trace-ui-build" content="4">
 </head>
 <body>
 <div class="app-shell">
@@ -86,23 +88,6 @@ html,body{background:var(--bg);color:var(--ink)}body{min-height:100dvh;font-fami
   </header>
   <main>
     <section id="view-discover" class="view is-active">
-      <div class="hero">
-        <div class="hero-text">
-          <span class="eyebrow">✳ La cucina che fa sorridere</span>
-          <h1>Buone da mangiare.<br><em>Belle da vedere.</em></h1>
-          <p>Ciambelline, cuoricini, roselline e idee geniali da fare con quello che hai in frigo. Pochi ingredienti, massimo mezz’ora.</p>
-          <div class="hero-actions">
-            <button class="button-primary" id="heroRecipe">🍩 Le mie ciambelline</button>
-            <button class="button-secondary" id="heroBrowse">Esplora le ricette ↓</button>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="photo-fallback" aria-hidden="true">🍩</div>
-          <img src="ciambelle-dopo.webp" alt="Ciambelline di pollo dorate e impanate, cotte nella friggitrice ad aria" onerror="this.remove()">
-          <div class="hero-label"><b>🍩 Le ciambelline di pollo</b><small>Da una tua idea • 180°C, 20 min</small></div>
-          <div class="hero-star"><b>38</b><span>idee wow</span></div>
-        </div>
-      </div>
       <div class="search-row" id="catalogue">
         <label class="searchbox">
           <span class="search-icon" aria-hidden="true">⌕</span>
@@ -158,6 +143,6 @@ html,body{background:var(--bg);color:var(--ink)}body{min-height:100dvh;font-fami
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="studio-recipes.js?v=10"></script>
-<script src="studio.js?v=13"></script>
+<script src="studio.js?v=14"></script>
 </body>
 </html>

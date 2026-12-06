@@ -121,8 +121,8 @@ function attachEvents(){
  $("archiveSearch").addEventListener("input",e=>{state.archiveQuery=e.target.value;renderArchive()});
  $("fastFilter").addEventListener("click",()=>{state.fast=!state.fast;renderDiscover()});
  $("surpriseBtn").addEventListener("click",()=>{const pool=fresh.filter(r=>state.category==="Tutte"||r.category===state.category);openDetail(pool[Math.floor(Math.random()*pool.length)].id)});
- $("heroRecipe").addEventListener("click",()=>openDetail("c1"));
- $("heroBrowse").addEventListener("click",()=>{$("catalogue").scrollIntoView({behavior:"smooth",block:"start"})});
+ $("heroRecipe")?.addEventListener("click",()=>openDetail("c1"));
+ $("heroBrowse")?.addEventListener("click",()=>{$("catalogue").scrollIntoView({behavior:"smooth",block:"start"})});
  $("detailClose").addEventListener("click",closeDetail);
  $("detailBackdrop").addEventListener("click",e=>{if(e.target===$("detailBackdrop"))closeDetail()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&state.open)closeDetail()});
@@ -146,7 +146,7 @@ function init(){
  if("serviceWorker" in navigator){
  let reloading=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloading){reloading=true;location.reload()}});
- window.addEventListener("load",async()=>{try{const r=await navigator.serviceWorker.register("./sw.js?v=13",{updateViaCache:"none"});await r.update()}catch(e){}});
+ window.addEventListener("load",async()=>{try{const r=await navigator.serviceWorker.register("./sw.js?v=14",{updateViaCache:"none"});await r.update()}catch(e){}});
  document.addEventListener("visibilitychange",async()=>{if(!document.hidden){try{const r=await navigator.serviceWorker.getRegistration(location.href);if(r)await r.update()}catch(e){}}});
 }
 }

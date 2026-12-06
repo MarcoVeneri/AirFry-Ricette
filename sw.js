@@ -1,11 +1,11 @@
-const CACHE="airfry-studio-v13-trace";
+const CACHE="airfry-studio-v14-trace";
 const scope=new URL(self.registration.scope);
-const HOME=new URL("trace-ui-v3.html",scope).href;
-const shellPaths=new Set(["","index.html","trace-ui-v2.html","trace-ui-v3.html"].map(p=>new URL(p,scope).pathname));
-const CORE=["./studio.css?v=10","./studio-recipes.js?v=10","./studio.js?v=13","./manifest.webmanifest?v=13","./recipes.json","./icon-180.png","./icon-192.png","./icon-512.png","./ciambelle-prima.webp","./ciambelle-dopo.webp"];
+const HOME=new URL("trace-ui-v4.html",scope).href;
+const shellPaths=new Set(["","index.html","trace-ui-v2.html","trace-ui-v3.html","trace-ui-v4.html"].map(p=>new URL(p,scope).pathname));
+const CORE=["./studio.css?v=10","./studio-recipes.js?v=10","./studio.js?v=14","./manifest.webmanifest?v=14","./recipes.json","./icon-180.png","./icon-192.png","./icon-512.png","./ciambelle-prima.webp","./ciambelle-dopo.webp"];
 async function freshHome(){
  const res=await fetch(HOME,{cache:"no-store"});
- if(!res.ok||!(await res.clone().text()).includes('name="trace-ui-build" content="3"'))throw Error("New shell not deployed");
+ if(!res.ok||!(await res.clone().text()).includes('name="trace-ui-build" content="4"'))throw Error("New shell not deployed");
  return res;
 }
 self.addEventListener("install",e=>e.waitUntil((async()=>{
